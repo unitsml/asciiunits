@@ -36,7 +36,7 @@ Gem::Specification.new do |spec|
   # loudly at load. The floor is the release carrying the numeric
   # editions (parsanol-ruby#361): earlier runtimes refuse the
   # edition-2 header at parse time.
-  spec.add_dependency "parsanol", "~> 1.5.0"
+  spec.add_dependency "parsanol", "~> 1.7"
   # Asciiunits.parse_model only; load_artifact does not load it.
   spec.add_dependency "lutaml-model", "~> 0.8", ">= 0.8.162"
 end
