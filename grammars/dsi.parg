@@ -14,8 +14,10 @@ grammar Dsi version "0.1.0" edition 2 {
   squared = ("\\squared" !letter) as squared
   cubed = ("\\cubed" !letter) as cubed
   tothe = "\\tothe" !letter
-  integer = (["+" / "-"] 1*digit) as integer
-  power = (squared / cubed / (tothe "{" integer "}")) as power
+  signed_digits = ["+" / "-"] 1*digit
+  integer = signed_digits as integer
+  decimal = (signed_digits "." 1*digit) as decimal
+  power = (squared / cubed / (tothe "{" (decimal / integer) "}")) as power
   unit = (!prefix !per !squared !cubed !tothe command) as unit
   factor = ([prefix] unit [power]) as factor
   term = ([per] factor) as term
@@ -36,6 +38,12 @@ grammar Dsi version "0.1.0" edition 2 {
     accept "\\second\\tothe{-2}"
     accept "\\metre\\tothe{+3}"
     accept "\\metre\\tothe{0}"
+    accept "\\metre\\tothe{1.5}"
+    accept "\\ampere\\tothe{+0.5}"
+    accept "\\ampere\\tothe{-0.5}"
+    accept "\\ampere\\tothe{0.2}"
+    accept "\\kilogram\\metre\\tothe{0.5}\\ampere\\tothe{-1}\\second\\tothe{-2}"
+    accept "\\kilogram\\metre\\tothe{2.0000}\\ampere\\tothe{-1}\\second\\tothe{-2}"
     accept "\\percent"
     accept "\\degree"
     accept "\\degreeCelsius"
@@ -46,6 +54,8 @@ grammar Dsi version "0.1.0" edition 2 {
     shape "\\kilo\\ohm" [{term: {factor: {prefix: "\\kilo", unit: "\\ohm"}}}]
     shape "\\per\\kelvin" [{term: {per: "\\per", factor: {unit: "\\kelvin"}}}]
     shape "\\second\\tothe{-2}" [{term: {factor: {unit: "\\second", power: {integer: "-2"}}}}]
+    shape "\\metre\\tothe{1.5}" [{term: {factor: {unit: "\\metre", power: {decimal: "1.5"}}}}]
+    shape "\\ampere\\tothe{+2.0000}" [{term: {factor: {unit: "\\ampere", power: {decimal: "+2.0000"}}}}]
     shape "\\metre\\squared" [{term: {factor: {unit: "\\metre", power: {squared: "\\squared"}}}}]
     shape "\\metre\\cubed" [{term: {factor: {unit: "\\metre", power: {cubed: "\\cubed"}}}}]
     reject ""
@@ -61,7 +71,10 @@ grammar Dsi version "0.1.0" edition 2 {
     reject "\\metre\\squared\\cubed"
     reject "\\metre\\tothe{}"
     reject "\\metre\\tothe{-}"
-    reject "\\metre\\tothe{1.5}"
+    reject "\\metre\\tothe{2/3}"
+    reject "\\metre\\tothe{2e2}"
+    reject "\\metre\\tothe{\\metre}"
+    reject "\\metre\\tothe{2.}"
     reject "\\metre\\tothe{2"
     reject "\\metre|custom"
     reject "\\metre junk"
