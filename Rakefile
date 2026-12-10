@@ -4,6 +4,8 @@ require "bundler/gem_tasks"
 
 require "digest"
 
+GRAMMARS = %w[unitsml dsi].freeze
+
 desc "Full pipeline: verify tables, oracle, artifact, corpus, model, run tests"
 task ci: %w[tables:check oracle:check artifact:check contracts:check model:check test]
 
@@ -34,21 +36,17 @@ namespace :oracle do
 end
 
 namespace :artifact do
-  desc "Compile grammar + tables into the checksummed artifact"
+  desc "Compile grammars into checksummed artifacts"
   task :compile do
-    ruby "scripts/compile.rb --determinism"
+    GRAMMARS.each do |grammar|
+      ruby "scripts/compile.rb #{grammar} --determinism"
+    end
   end
 
   desc "Fail if the committed artifact differs from a fresh compile"
   task :check do
     require "tmpdir"
     require "json"
-    fresh = nil
-    Dir.mktmpdir do |dir|
-      out = File.join(dir, "unitsml.json")
-      sh "bundle exec parsanol parg compile grammars/unitsml.parg -o #{out}"
-      fresh = File.binread(out)
-    end
     # The engine stamps — the compiling engine's version, its Unicode
     # table source, and the checksums covering them (checksum, and the
     # byte_checksum that parsanol 1.5 adds) — are provenance, not
@@ -59,8 +57,14 @@ namespace :artifact do
     parity = lambda do |text|
       JSON.parse(text).except(*stamps)
     end
-    unless parity.call(File.binread("artifacts/unitsml.json")) == parity.call(fresh)
-      abort "artifact stale — run `rake artifact:compile` and commit"
+    GRAMMARS.each do |grammar|
+      Dir.mktmpdir do |dir|
+        out = File.join(dir, "#{grammar}.json")
+        sh "bundle exec parsanol parg compile grammars/#{grammar}.parg -o #{out}"
+        unless parity.call(File.binread("artifacts/#{grammar}.json")) == parity.call(File.binread(out))
+          abort "#{grammar} artifact stale — run `rake artifact:compile` and commit"
+        end
+      end
     end
   end
 end
@@ -96,8 +100,12 @@ end
 
 desc "Run the artifact's embedded test block and the pgtest suite"
 task :test do
-  sh "bundle exec parsanol parg test artifacts/unitsml.json --tables tables"
-  sh "bundle exec parsanol parg test artifacts/unitsml.json --tables tables --suite suites"
+  GRAMMARS.each do |grammar|
+    sh "bundle exec parsanol parg test artifacts/#{grammar}.json --tables tables"
+    if grammar == "unitsml"
+      sh "bundle exec parsanol parg test artifacts/#{grammar}.json --tables tables --suite suites"
+    end
+  end
 end
 
 def sha(path)
