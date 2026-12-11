@@ -7,6 +7,6 @@ source "https://rubygems.org"
 # neither gem — they load artifacts/unitsml.json.
 gem "parsanol", "~> 1.7"
 # The typed model (lib/asciiunits/model.rb) and its LML export.
-gem "lutaml-model", "~> 0.8", ">= 0.8.214"
+gem "lutaml", "~> 0.12.0"
 gem "unitsml", github: "unitsml/unitsml-ruby", branch: "main"
 gem "rake"
