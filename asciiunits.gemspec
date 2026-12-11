@@ -38,5 +38,5 @@ Gem::Specification.new do |spec|
   # edition-2 header at parse time.
   spec.add_dependency "parsanol", "~> 1.7"
   # Asciiunits.parse_model only; load_artifact does not load it.
-  spec.add_dependency "lutaml-model", "~> 0.8", ">= 0.8.162"
+  spec.add_dependency "lutaml", "~> 0.12.0"
 end
