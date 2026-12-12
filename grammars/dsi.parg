@@ -1,0 +1,82 @@
+# D-SI siunitx expressions: structure only, with no UnitsDB resolution.
+# Unit commands are deliberately open-ended; only prefixes and operators
+# have syntactic meaning. Command boundaries keep e.g. \\percent distinct
+# from \\per and \\metre distinct from a prefix.
+# A leading | declares the entire remaining text as an opaque non-SI unit.
+
+grammar Dsi version "0.1.0" edition 2 {
+  letter = %x41-5A / %x61-7A
+  digit = %x30-39
+  command = "\\" 1*letter
+  prefix_name = "quecto" / "ronto" / "yocto" / "zepto" / "atto" / "femto" / "pico" / "nano" / "micro" / "milli" / "centi" / "deci" / "deca" / "deka" / "hecto" / "kilo" / "mega" / "giga" / "tera" / "peta" / "exa" / "zetta" / "yotta" / "ronna" / "quetta"
+  prefix = ("\\" prefix_name !letter) as prefix
+  per = ("\\per" !letter) as per
+  squared = ("\\squared" !letter) as squared
+  cubed = ("\\cubed" !letter) as cubed
+  tothe = "\\tothe" !letter
+  signed_digits = ["+" / "-"] 1*digit
+  integer = signed_digits as integer
+  decimal = (signed_digits "." 1*digit) as decimal
+  power = (squared / cubed / (tothe "{" (decimal / integer) "}")) as power
+  unit = (!prefix !per !squared !cubed !tothe command) as unit
+  factor = ([prefix] unit [power]) as factor
+  term = ([per] factor) as term
+  non_si = ("|" 1*ANY) as NonSi
+  expression = (non_si / 1*term) !ANY
+
+  entry expression: expression
+
+  test expression {
+    accept "\\metre"
+    accept "\\kilo\\ohm"
+    accept "\\micro\\metre"
+    accept "\\kilogram\\metre\\per\\second\\squared"
+    accept "\\per\\kelvin"
+    accept "\\metre\\per\\second\\per\\ampere"
+    accept "\\metre\\squared"
+    accept "\\metre\\cubed"
+    accept "\\second\\tothe{-2}"
+    accept "\\metre\\tothe{+3}"
+    accept "\\metre\\tothe{0}"
+    accept "\\metre\\tothe{1.5}"
+    accept "\\ampere\\tothe{+0.5}"
+    accept "\\ampere\\tothe{-0.5}"
+    accept "\\ampere\\tothe{0.2}"
+    accept "\\kilogram\\metre\\tothe{0.5}\\ampere\\tothe{-1}\\second\\tothe{-2}"
+    accept "\\kilogram\\metre\\tothe{2.0000}\\ampere\\tothe{-1}\\second\\tothe{-2}"
+    accept "\\percent"
+    accept "\\degree"
+    accept "\\degreeCelsius"
+    accept "\\degreeFahrenheit"
+    accept "\\customUnit"
+    shape "|custom unit / s^2" {NonSi: "|custom unit / s^2"}
+    shape "|\\kilo\\metre\\per\\second" {NonSi: "|\\kilo\\metre\\per\\second"}
+    shape "\\kilo\\ohm" [{term: {factor: {prefix: "\\kilo", unit: "\\ohm"}}}]
+    shape "\\per\\kelvin" [{term: {per: "\\per", factor: {unit: "\\kelvin"}}}]
+    shape "\\second\\tothe{-2}" [{term: {factor: {unit: "\\second", power: {integer: "-2"}}}}]
+    shape "\\metre\\tothe{1.5}" [{term: {factor: {unit: "\\metre", power: {decimal: "1.5"}}}}]
+    shape "\\ampere\\tothe{+2.0000}" [{term: {factor: {unit: "\\ampere", power: {decimal: "+2.0000"}}}}]
+    shape "\\metre\\squared" [{term: {factor: {unit: "\\metre", power: {squared: "\\squared"}}}}]
+    shape "\\metre\\cubed" [{term: {factor: {unit: "\\metre", power: {cubed: "\\cubed"}}}}]
+    reject ""
+    reject "|"
+    reject "metre"
+    reject "\\"
+    reject "\\kilo"
+    reject "\\kilo\\milli\\metre"
+    reject "\\per"
+    reject "\\per\\per\\second"
+    reject "\\metre\\per"
+    reject "\\squared"
+    reject "\\metre\\squared\\cubed"
+    reject "\\metre\\tothe{}"
+    reject "\\metre\\tothe{-}"
+    reject "\\metre\\tothe{2/3}"
+    reject "\\metre\\tothe{2e2}"
+    reject "\\metre\\tothe{\\metre}"
+    reject "\\metre\\tothe{2.}"
+    reject "\\metre\\tothe{2"
+    reject "\\metre|custom"
+    reject "\\metre junk"
+  }
+}
