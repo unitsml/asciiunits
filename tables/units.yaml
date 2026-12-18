@@ -1,5 +1,6 @@
 ---
 - name: ton-force (2000 lb)
+- name: scandinavian_mile
 - name: ton_refrigeration
 - name: dprime_Hg_32degF
 - name: dprime_Hg_60degF
@@ -28,6 +29,7 @@
 - name: mi_US_survey
 - name: min_sidereal
 - name: pica_printer
+- name: shaku_volume
 - name: solar_radius
 - name: yd_US_survey
 - name: dry pt (US)
@@ -108,6 +110,7 @@
 - name: cal_IT
 - name: cal_th
 - name: cmH_2O
+- name: cup_jp
 - name: dprime
 - name: ftH_2O
 - name: inH_2O
@@ -144,6 +147,7 @@
 - name: statH
 - name: statT
 - name: statV
+- name: stone
 - name: "\"_in"
 - name: "'_ft"
 - name: Hart
