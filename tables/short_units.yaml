@@ -288,7 +288,6 @@
 - name: h-bar_eV_s
 - name: h_sidereal
 - name: horsepower
-- name: inch_cubed
 - name: light_hour
 - name: light_week
 - name: light_year
