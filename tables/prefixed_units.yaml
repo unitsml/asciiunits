@@ -1,6 +1,7 @@
 ---
 - name: kcal_IT
 - name: kcal_th
+- name: kcal
 - name: mbar
 - name: cSt
 - name: kgf
