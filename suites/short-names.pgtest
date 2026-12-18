@@ -19,7 +19,7 @@ suite short_names for entry expression {
   accept "pas*cal"
   accept "mil (length)"
   accept "0C_cm_Hg"
-  accept "inch_cubed"
+  accept "cubic_inch"
   accept "atomic_unit_of_momentum"
   accept "kstatfarad"
   accept "kstatampere"
