@@ -1,6 +1,6 @@
 {
   "grammar": "unitsml",
-  "artifact_checksum": "sha256:28872106bebb2ed15d7acd992c4cbdc7bcf4c6cc2519af0ec2d67c90f6620811",
+  "artifact_checksum": "sha256:19b4d30c64dcb2bdfcb93d9de64fa9ca3f4f4c40bfcf01f6948b886bff7b45d1",
   "cases": [
     {
       "input": "m",
