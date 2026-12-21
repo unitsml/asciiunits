@@ -155,6 +155,7 @@
 - name: cmil
 - name: degC
 - name: degF
+- name: degK
 - name: degR
 - name: drop
 - name: fath
