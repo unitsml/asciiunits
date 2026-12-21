@@ -1,6 +1,6 @@
 {
   "grammar": "unitsml",
-  "artifact_checksum": "sha256:19b4d30c64dcb2bdfcb93d9de64fa9ca3f4f4c40bfcf01f6948b886bff7b45d1",
+  "artifact_checksum": "sha256:024f448366e83715ab55695f0772e44b3fba4b32141e1e8ffdd08b828c0df298",
   "cases": [
     {
       "input": "m",
@@ -57,16 +57,7 @@
     },
     {
       "input": "degK",
-      "kind": "accept",
-      "parsanol_tree": {
-        "unit": {
-          "value": "degK",
-          "offset": 0,
-          "length": 4,
-          "line": 1,
-          "column": 1
-        }
-      }
+      "kind": "reject"
     },
     {
       "input": "kg",

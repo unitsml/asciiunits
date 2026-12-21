@@ -1,8 +1,8 @@
 # Written by scripts/compile.rb. Envelope checksum is Parsanol's own;
 # the sha256 lines are of the files' bytes.
-artifact_checksum sha256:6133c300f01f26ec0bcc043b59ac84f0b439eaf586484dbbf8bb4ec3192ddaaf
-compiler_version 1.8.14.1
+artifact_checksum sha256:2545723f20ed637c46c531bc03cf4df42ce574db896279f3f09ed5550bcfb79a
+compiler_version 1.8.18.3
 source_hash sha256:5319fa797b16fc2bb93540194661333b3ed83a1b277e3ee5b7be05a04e0a3f57
-artifacts/dsi.json sha256:65cd2cea8ca3f4687c4e3a1693a1d470007b9161bdf2bc1e5b277989c562572a
+artifacts/dsi.json sha256:131f57a42781f1fb76b43ca78f648037af4e82421a86bf45a6b351a8f286ef3c
 grammars/dsi.parg sha256:5319fa797b16fc2bb93540194661333b3ed83a1b277e3ee5b7be05a04e0a3f57
 entries expression

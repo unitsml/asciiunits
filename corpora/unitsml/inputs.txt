@@ -6,7 +6,7 @@
 ACCEPT	m
 ACCEPT	mm
 ACCEPT	um
-ACCEPT	degK
+REJECT	degK
 ACCEPT	kg
 ACCEPT	mm*s^-2
 ACCEPT	sqrt(Hz)

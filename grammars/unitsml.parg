@@ -11,7 +11,12 @@
 #
 # Capture names (unit, prefix, dimension, integer, power_numerator, extender,
 # sqrt, int_exp, sequence, first_set, second_set, open_paren, close_paren)
-# mirror the Parslet .as() names so consumers can map them 1:1.
+# mirror the Parslet .as() names so consumers can map them 1:1. Nested
+# captures deliberately repeat a name in one sequence (right-biased merge,
+# the same tree shape Parslet produced), so parsanol's duplicate-capture
+# lint does not apply.
+#
+# parg-lint: allow duplicate-captures
 
 grammar UnitsmlAscii version "0.1.0" edition 2 {
 
