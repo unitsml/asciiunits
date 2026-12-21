@@ -16,7 +16,7 @@
     },
     {
       "input": "degK",
-      "kind": "accept"
+      "kind": "reject"
     },
     {
       "input": "kg",
