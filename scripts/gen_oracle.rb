@@ -13,7 +13,6 @@ ROOT = File.expand_path("..", __dir__)
 INPUTS = File.join(ROOT, "corpora/unitsml/inputs.txt")
 OUT = File.join(ROOT, "corpora/unitsml/expected-kinds.json")
 
-spec = Gem.loaded_specs.fetch("unitsml")
 cases = []
 disagreements = []
 
@@ -39,7 +38,7 @@ abort "oracle disagrees with inputs.txt declarations — fix inputs.txt:\n#{disa
 
 File.binwrite(OUT, JSON.pretty_generate(
   "format" => "asciiunits-oracle/v1",
-  "source" => "unitsml #{spec.version}",
+  "source" => "unitsml",
   "cases" => cases
 ) + "\n")
 puts "wrote corpora/unitsml/expected-kinds.json (#{cases.size} cases)"
