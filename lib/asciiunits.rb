@@ -3,12 +3,13 @@
 require_relative "asciiunits/version"
 
 module Asciiunits
-  REPO_ROOT = File.expand_path("..", __dir__)
-  ARTIFACT_PATH = File.join(REPO_ROOT, "artifacts/unitsml.json")
-  TABLES_DIR = File.join(REPO_ROOT, "tables")
-  GRAMMAR_PATH = File.join(REPO_ROOT, "grammars/unitsml.parg")
-  CORPUS_PATH = File.join(REPO_ROOT, "corpora/unitsml/corpus.json")
-  MODEL_PATH = File.join(REPO_ROOT, "model/asciiunits.lml.json")
+  REPO_ROOT = File.expand_path("..", __dir__).freeze
+  ARTIFACT_PATH = File.join(REPO_ROOT, "artifacts/unitsml.json").freeze
+  TABLES_DIR = File.join(REPO_ROOT, "tables").freeze
+  GRAMMAR_PATH = File.join(REPO_ROOT, "grammars/unitsml.parg").freeze
+  CORPUS_PATH = File.join(REPO_ROOT, "corpora/unitsml/corpus.json").freeze
+  MODEL_PATH = File.join(REPO_ROOT, "model/asciiunits.lml.json").freeze
+  ARTIFACT_CACHE_SLOT = :__asciiunits_artifact__
 
   module_function
 
@@ -20,12 +21,23 @@ module Asciiunits
     Parsanol::PARG::Artifact.load(ARTIFACT_PATH, tables_dir: TABLES_DIR)
   end
 
+  # The artifact cache is per-Ractor: a parsed artifact cannot be shared
+  # between Ractors, and module instance variables cannot be read there.
+  def ractor_cache(slot)
+    if defined?(Ractor) && Ractor.respond_to?(:current)
+      Ractor.current[slot] ||= yield
+    else
+      Thread.current[slot] ||= yield
+    end
+  end
+
   # Parses +input+ with the artifact's "expression" entry and returns the
   # typed model (Asciiunits::Model::Document). Raises what Artifact#parse
   # raises on rejected input. Loads lutaml-model on first use; the
-  # artifact is loaded once unless one is passed.
-  def parse_model(input, artifact: (@artifact ||= load_artifact))
+  # artifact is loaded once per Ractor unless one is passed.
+  def parse_model(input, artifact: nil)
     require_relative "asciiunits/model"
+    artifact ||= ractor_cache(ARTIFACT_CACHE_SLOT) { load_artifact }
     Model.from_tree(artifact.parse("expression", input))
   end
 end

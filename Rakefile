@@ -1,13 +1,16 @@
 # frozen_string_literal: true
 
 require "bundler/gem_tasks"
+require "rspec/core/rake_task"
+
+RSpec::Core::RakeTask.new(:spec)
 
 require "digest"
 
 GRAMMARS = %w[unitsml dsi].freeze
 
 desc "Full pipeline: verify tables, oracle, artifact, corpus, model, run tests"
-task ci: %w[tables:check oracle:check artifact:check contracts:check model:check test]
+task ci: %w[tables:check oracle:check artifact:check contracts:check model:check test spec]
 
 namespace :tables do
   desc "Regenerate terminal tables from the unitsml gem"
