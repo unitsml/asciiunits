@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "asciiunits/version"
+require "asciiunits/model"
 
 module Asciiunits
   REPO_ROOT = File.expand_path("..", __dir__).freeze
@@ -33,10 +34,10 @@ module Asciiunits
 
   # Parses +input+ with the artifact's "expression" entry and returns the
   # typed model (Asciiunits::Model::Document). Raises what Artifact#parse
-  # raises on rejected input. Loads lutaml-model on first use; the
-  # artifact is loaded once per Ractor unless one is passed.
+  # raises on rejected input. The model is loaded at require time so worker
+  # Ractors share a model loaded in the main Ractor; the artifact is loaded
+  # once per Ractor unless one is passed.
   def parse_model(input, artifact: nil)
-    require_relative "asciiunits/model"
     artifact ||= ractor_cache(ARTIFACT_CACHE_SLOT) { load_artifact }
     Model.from_tree(artifact.parse("expression", input))
   end
