@@ -39,6 +39,16 @@ module Asciiunits
   # once per Ractor unless one is passed.
   def parse_model(input, artifact: nil)
     artifact ||= ractor_cache(ARTIFACT_CACHE_SLOT) { load_artifact }
-    Model.from_tree(artifact.parse("expression", input))
+    Model.from_tree(artifact.parse("expression", input, mode: parse_mode))
+  end
+
+  # Worker Ractors parse with the pure-Ruby engine; the native/FFI engine's
+  # handles and buffers are process-level state.
+  def parse_mode
+    if defined?(Ractor) && Ractor.current != Ractor.main
+      :ruby
+    else
+      :native
+    end
   end
 end
