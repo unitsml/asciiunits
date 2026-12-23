@@ -3,6 +3,7 @@
 module Asciiunits
   autoload :VERSION, "asciiunits/version"
   autoload :Model, "asciiunits/model"
+  autoload :Context, "asciiunits/context"
 
   REPO_ROOT = File.expand_path("..", __dir__).freeze
   ARTIFACT_PATH = File.join(REPO_ROOT, "artifacts/unitsml.json").freeze
@@ -10,7 +11,6 @@ module Asciiunits
   GRAMMAR_PATH = File.join(REPO_ROOT, "grammars/unitsml.parg").freeze
   CORPUS_PATH = File.join(REPO_ROOT, "corpora/unitsml/corpus.json").freeze
   MODEL_PATH = File.join(REPO_ROOT, "model/asciiunits.lml.json").freeze
-  ARTIFACT_CACHE_SLOT = :__asciiunits_artifact__
 
   module_function
 
@@ -22,13 +22,6 @@ module Asciiunits
     Parsanol::PARG::Artifact.load(ARTIFACT_PATH, tables_dir: TABLES_DIR)
   end
 
-  # Per-fiber cache slot (fiber-local and Ractor-isolated), matching the
-  # cache slots in unitsdb-ruby. A parsed artifact cannot be shared between
-  # Ractors, and module instance variables cannot be read there.
-  def ractor_cache(slot)
-    Thread.current[slot] ||= yield
-  end
-
   # True on the main Ractor (or when Ractor is unavailable).
   def main_ractor?
     !defined?(Ractor) || Ractor.current == Ractor.main
@@ -38,9 +31,9 @@ module Asciiunits
   # typed model (Asciiunits::Model::Document). Raises what Artifact#parse
   # raises on rejected input. The model is loaded in the main Ractor at
   # require time so worker Ractors share those classes; the artifact is
-  # loaded once per thread/Ractor unless one is passed.
+  # loaded once per thread/Ractor in the Context unless one is passed.
   def parse_model(input, artifact: nil)
-    artifact ||= ractor_cache(ARTIFACT_CACHE_SLOT) { load_artifact }
+    artifact ||= Context.current.artifact
     Model.from_tree(artifact.parse("expression", input, mode: parse_mode))
   end
 
@@ -51,7 +44,8 @@ module Asciiunits
   end
 end
 
-# Load the typed model and its node classes in the main Ractor at require
+# Load the Context class and the typed model in the main Ractor at require
 # time so worker Ractors share the main-Ractor classes instead of
 # autoloading their own copies.
+Asciiunits::Context
 Asciiunits::Model.classes
