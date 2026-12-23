@@ -1,0 +1,43 @@
+name: post-publish-audit
+
+# After a GitHub release is published, verify the artifact on RubyGems
+# actually installs, reports the released version and parses expressions.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+        with:
+          ruby-version: "ruby"
+
+      - name: Install the published gem
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          version="${RELEASE_TAG#v}"
+          echo "Installing asciiunits ${version} from RubyGems"
+          gem install asciiunits -v "$version" --no-document
+
+      - name: Smoke parse the published gem
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          ruby -e '
+            require "asciiunits"
+            wanted = ENV.fetch("RELEASE_TAG").delete_prefix("v")
+            abort "version mismatch: #{Asciiunits::VERSION} != #{wanted}" unless Asciiunits::VERSION == wanted
+            %w[m km/s degC^2 sqrt(m)].each do |input|
+              model = Asciiunits.parse_model(input)
+              abort "parse produced no expression for #{input}" if model.expression.nil?
+            end
+            puts "asciiunits #{Asciiunits::VERSION} OK: smoke parses passed"
+          '
