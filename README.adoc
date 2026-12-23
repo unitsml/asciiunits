@@ -163,6 +163,16 @@ A data change in UnitsDB (new unit symbols, renamed prefixes) means:
 the corpus diff, commit. Consumers pick the change up by updating their
 vendored artifact.
 
+== Ractor support
+
+Frozen paths, terminal tables and the eager-loaded typed model are global
+read-only content shared across Ractors. The parsed PARG artifact is mutable
+(parsing lazily mutates it, so it cannot be shared), and lives in
+`Asciiunits::Context.current` — one Context per thread (and therefore per
+Ractor), shared by every Fiber of that thread. Worker Ractors parse with the
+pure-Ruby engine (`parse_mode` returns `:ruby`); the native/FFI engine's
+handles and buffers are process-level state.
+
 == Verification status
 
 * Oracle: the unitsml-ruby Parslet parser (parg-parser branch, including
