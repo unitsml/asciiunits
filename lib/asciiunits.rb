@@ -1,16 +1,20 @@
 # frozen_string_literal: true
 
-require_relative "asciiunits/version"
-require "asciiunits/model"
-
 module Asciiunits
+  autoload :VERSION, "asciiunits/version"
+  autoload :Model, "asciiunits/model"
+  autoload :Context, "asciiunits/context"
+
+  # Define the Context class before worker Ractors start: a worker Ractor
+  # cannot define a class inside a module the main Ractor made.
+  Context.name
+
   REPO_ROOT = File.expand_path("..", __dir__).freeze
   ARTIFACT_PATH = File.join(REPO_ROOT, "artifacts/unitsml.json").freeze
   TABLES_DIR = File.join(REPO_ROOT, "tables").freeze
   GRAMMAR_PATH = File.join(REPO_ROOT, "grammars/unitsml.parg").freeze
   CORPUS_PATH = File.join(REPO_ROOT, "corpora/unitsml/corpus.json").freeze
   MODEL_PATH = File.join(REPO_ROOT, "model/asciiunits.lml.json").freeze
-  ARTIFACT_CACHE_SLOT = :__asciiunits_artifact__
 
   module_function
 
@@ -22,33 +26,30 @@ module Asciiunits
     Parsanol::PARG::Artifact.load(ARTIFACT_PATH, tables_dir: TABLES_DIR)
   end
 
-  # The artifact cache is per-Ractor: a parsed artifact cannot be shared
-  # between Ractors, and module instance variables cannot be read there.
-  def ractor_cache(slot)
-    if defined?(Ractor) && Ractor.respond_to?(:current)
-      Ractor.current[slot] ||= yield
-    else
-      Thread.current[slot] ||= yield
-    end
+  # True on the main Ractor (or when Ractor is unavailable).
+  def main_ractor?
+    !defined?(Ractor) || Ractor.current == Ractor.main
   end
 
   # Parses +input+ with the artifact's "expression" entry and returns the
   # typed model (Asciiunits::Model::Document). Raises what Artifact#parse
-  # raises on rejected input. The model is loaded at require time so worker
-  # Ractors share a model loaded in the main Ractor; the artifact is loaded
-  # once per Ractor unless one is passed.
+  # raises on rejected input. The model is loaded in the main Ractor at
+  # require time so worker Ractors share those classes; the artifact is
+  # loaded once per thread/Ractor in the Context unless one is passed.
   def parse_model(input, artifact: nil)
-    artifact ||= ractor_cache(ARTIFACT_CACHE_SLOT) { load_artifact }
+    artifact ||= Context.current.artifact
     Model.from_tree(artifact.parse("expression", input, mode: parse_mode))
   end
 
   # Worker Ractors parse with the pure-Ruby engine; the native/FFI engine's
   # handles and buffers are process-level state.
   def parse_mode
-    if defined?(Ractor) && Ractor.current != Ractor.main
-      :ruby
-    else
-      :native
-    end
+    main_ractor? ? :native : :ruby
   end
 end
+
+# Load the Context class and the typed model in the main Ractor at require
+# time so worker Ractors share the main-Ractor classes instead of
+# autoloading their own copies.
+Asciiunits::Context
+Asciiunits::Model.classes

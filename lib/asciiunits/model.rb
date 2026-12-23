@@ -10,12 +10,21 @@ module Asciiunits
   # built from: a capture the model does not declare raises instead of
   # being dropped.
   module Model
+    # Node classes are generated together into nodes.rb; each autoload
+    # entry resolves on first constant access.
+    autoload :Slice, "asciiunits/model/nodes"
+    autoload :Expression, "asciiunits/model/nodes"
+    autoload :FirstIntExpSet, "asciiunits/model/nodes"
+    autoload :FirstSet, "asciiunits/model/nodes"
+    autoload :ImplicitExtended, "asciiunits/model/nodes"
+    autoload :PowerNumerator, "asciiunits/model/nodes"
+    autoload :SecondIntExpSet, "asciiunits/model/nodes"
+    autoload :SecondSet, "asciiunits/model/nodes"
+
     # A tree key the model does not declare, or a value of another kind.
     class UndeclaredCapture < StandardError; end
   end
 end
-
-require_relative "model/nodes"
 
 module Asciiunits
   module Model
