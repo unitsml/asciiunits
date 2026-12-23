@@ -5,6 +5,10 @@ module Asciiunits
   autoload :Model, "asciiunits/model"
   autoload :Context, "asciiunits/context"
 
+  # Define the Context class before worker Ractors start: a worker Ractor
+  # cannot define a class inside a module the main Ractor made.
+  Context.name
+
   REPO_ROOT = File.expand_path("..", __dir__).freeze
   ARTIFACT_PATH = File.join(REPO_ROOT, "artifacts/unitsml.json").freeze
   TABLES_DIR = File.join(REPO_ROOT, "tables").freeze
