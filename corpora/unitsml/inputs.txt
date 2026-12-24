@@ -1,6 +1,6 @@
 # UnitsML expression corpus inputs.
 # One per line: ACCEPT or REJECT, TAB, then the expression (the content
-# inside unitsml(...)). Declared kinds are verified against the parslet
+# inside unitsml(...)). Declared kinds are verified against the unitsml
 # parser by scripts/gen_oracle.rb — the oracle wins, fix declarations here
 # if they disagree.
 ACCEPT	m

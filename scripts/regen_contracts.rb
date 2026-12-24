@@ -3,7 +3,7 @@
 # artifact + inputs.txt + expected-kinds.json -> corpora/unitsml/corpus.json
 #
 # Runs the artifact over every corpus input, records the parsanol tree, and
-# enforces kind parity with the frozen parslet oracle. The artifact never
+# enforces kind parity with the frozen oracle. The artifact never
 # defines expected behavior — the oracle does.
 
 require "json"
