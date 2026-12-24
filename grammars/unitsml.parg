@@ -1,7 +1,7 @@
 # UnitsML AsciiUnits expression grammar.
 #
 # 1:1 transcription of unitsml-ruby lib/unitsml/parse.rb +
-# lib/unitsml/intermediate_exp_rules.rb (Parslet), rule for rule, in the
+# lib/unitsml/intermediate_exp_rules.rb, rule for rule, in the
 # same alternative order — PEG ordered choice makes order decisive, and the
 # quirks (trailing-extender acceptance, guard fall-through to prefixed
 # units, no power after fenced/sqrt forms) are load-bearing.
@@ -11,9 +11,9 @@
 #
 # Capture names (unit, prefix, dimension, integer, power_numerator, extender,
 # sqrt, int_exp, sequence, first_set, second_set, open_paren, close_paren)
-# mirror the Parslet .as() names so consumers can map them 1:1. Nested
+# mirror the original capture names so consumers can map them 1:1. Nested
 # captures deliberately repeat a name in one sequence (right-biased merge,
-# the same tree shape Parslet produced), so parsanol's duplicate-capture
+# the same tree shape the original produced), so parsanol's duplicate-capture
 # lint does not apply.
 #
 # parg-lint: allow duplicate-captures

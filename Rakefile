@@ -25,7 +25,7 @@ namespace :tables do
 end
 
 namespace :oracle do
-  desc "Freeze parslet accept/reject behavior into expected-kinds.json"
+  desc "Freeze parser accept/reject behavior into expected-kinds.json"
   task :regen do
     ruby "scripts/gen_oracle.rb"
   end

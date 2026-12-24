@@ -2,7 +2,7 @@
 
 # corpora/unitsml/inputs.txt -> corpora/unitsml/expected-kinds.json
 #
-# Freezes the accept/reject behavior of the unitsml gem's Parslet parser as
+# Freezes the accept/reject behavior of the unitsml parser as
 # the sole oracle. Raises on any disagreement with the declared kinds.
 
 require "json"
@@ -28,7 +28,7 @@ File.readlines(INPUTS, chomp: true).each do |line|
       "reject"
     end
   if observed != declared.downcase
-    disagreements << "#{expr.inspect}: declared #{declared}, parslet says #{observed}"
+    disagreements << "#{expr.inspect}: declared #{declared}, unitsml says #{observed}"
     next
   end
   cases << { "input" => expr, "kind" => observed }
