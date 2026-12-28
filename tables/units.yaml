@@ -153,6 +153,7 @@
 - name: barn
 - name: cmHg
 - name: cmil
+- name: dBuV
 - name: degC
 - name: degF
 - name: degK
@@ -195,6 +196,8 @@
 - name: cal
 - name: cho
 - name: cup
+- name: dBV
+- name: dBW
 - name: dBm
 - name: dec
 - name: deg

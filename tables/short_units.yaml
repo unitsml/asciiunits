@@ -106,6 +106,7 @@
 - name: apothecaries_dram
 - name: astronomical_unit
 - name: boiler_horsepower
+- name: decibel_microvolt
 - name: decibel_milliwatt
 - name: degree_Fahrenheit
 - name: gallon_per_minute
@@ -210,6 +211,8 @@
 - name: circular_mil
 - name: cmH_2O_4degC
 - name: cup (metric)
+- name: decibel_volt
+- name: decibel_watt
 - name: earth_radius
 - name: electronvolt
 - name: ft_US_survey
@@ -509,6 +512,7 @@
 - name: byte
 - name: cmHg
 - name: cmil
+- name: dBuV
 - name: degC
 - name: degF
 - name: degK
@@ -568,6 +572,8 @@
 - name: cal
 - name: cho
 - name: cup
+- name: dBV
+- name: dBW
 - name: dBm
 - name: day
 - name: dec
