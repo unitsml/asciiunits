@@ -9,20 +9,26 @@
 - name: standard_gravity
 - name: a_sidereal_year
 - name: a_tropical_year
+- name: momme (textile)
 - name: fl oz (metric)
 - name: speed_of_light
 - name: aW (Cardelli)
+- name: bbl (US liq.)
 - name: ftH_2O_39degF
 - name: inH_2O_39degF
 - name: inH_2O_60degF
 - name: liq pint (US)
+- name: momme (pearl)
 - name: oz (US label)
 - name: pica_computer
 - name: rad_radiation
+- name: ton (freight)
+- name: bbl (US dry)
 - name: cmH_2O_4degC
 - name: cup (metric)
 - name: earth_radius
 - name: ft_US_survey
+- name: gal (US dry)
 - name: h-bar_atomic
 - name: in_US_survey
 - name: lambda-bar_C
@@ -31,6 +37,7 @@
 - name: pica_printer
 - name: shaku_volume
 - name: solar_radius
+- name: y (365 days)
 - name: yd_US_survey
 - name: dry pt (US)
 - name: dry qt (US)
@@ -40,6 +47,7 @@
 - name: inHg_60degF
 - name: julian_year
 - name: liq qt (US)
+- name: perm_23degC
 - name: pt (metric)
 - name: pt_computer
 - name: shaku_cloth
@@ -58,6 +66,7 @@
 - name: h-bar_eV_s
 - name: h_sidereal
 - name: m_e_atomic
+- name: perm_0degC
 - name: pt_printer
 - name: rh_percent
 - name: s_sidereal
@@ -73,13 +82,16 @@
 - name: scr (ap.)
 - name: ton_short
 - name: tsp_label
+- name: unit pole
 - name: Btu_mean
 - name: E_erlang
 - name: bbl (US)
+- name: cal_mean
 - name: cup (UK)
 - name: cwt (UK)
 - name: cwt (US)
 - name: dsp (UK)
+- name: fur_intl
 - name: gal (UK)
 - name: gal (US)
 - name: hp_water
@@ -92,12 +104,17 @@
 - name: thm (US)
 - name: ton_long
 - name: Lambert
+- name: acre_ft
+- name: bu (UK)
 - name: bu (US)
+- name: ch_intl
 - name: g_force
 - name: lb_troy
 - name: oz_troy
 - name: percent
+- name: pk (UK)
 - name: pt (UK)
+- name: qr (UK)
 - name: qt (UK)
 - name: statmho
 - name: statohm
@@ -123,6 +140,8 @@
 - name: abohm
 - name: barye
 - name: bel_B
+- name: cal15
+- name: cal20
 - name: dB_mW
 - name: darcy
 - name: dunam
@@ -133,6 +152,7 @@
 - name: hp_UK
 - name: karat
 - name: lbmol
+- name: mH_2O
 - name: minim
 - name: osaji
 - name: pinch
@@ -153,6 +173,7 @@
 - name: barn
 - name: cmHg
 - name: cmil
+- name: cord
 - name: dBuV
 - name: degC
 - name: degF
@@ -172,6 +193,7 @@
 - name: l.y.
 - name: mmHg
 - name: phon
+- name: quad
 - name: slug
 - name: sone
 - name: tbsp
@@ -195,6 +217,7 @@
 - name: c_0
 - name: cal
 - name: cho
+- name: clo
 - name: cup
 - name: dBV
 - name: dBW
@@ -202,6 +225,7 @@
 - name: dec
 - name: deg
 - name: den
+- name: dpt
 - name: dsp
 - name: dyn
 - name: erg
@@ -214,14 +238,18 @@
 - name: kip
 - name: lbf
 - name: lnk
+- name: mHg
 - name: m_e
+- name: mho
 - name: mil
 - name: min
 - name: mol
 - name: mpg
 - name: mph
 - name: oct
+- name: ozf
 - name: pdl
+- name: pfd
 - name: ppb
 - name: ppm
 - name: psi
@@ -235,19 +263,26 @@
 - name: tex
 - name: tsp
 - name: var
+- name: AT
 - name: Bd
 - name: Bi
 - name: Bq
+- name: Ch
 - name: Ci
 - name: Da
+- name: Fg
 - name: Gi
 - name: Gs
 - name: Gy
+- name: HK
 - name: Hz
+- name: IK
+- name: Ly
 - name: Mx
 - name: Np
 - name: Oe
 - name: Pa
+- name: RT
 - name: Sh
 - name: St
 - name: Sv
@@ -255,6 +290,7 @@
 - name: ac
 - name: as
 - name: at
+- name: bp
 - name: bu
 - name: c.
 - name: cd
@@ -278,6 +314,7 @@
 - name: lm
 - name: lx
 - name: mi
+- name: mo
 - name: oz
 - name: pH
 - name: pc
@@ -311,6 +348,7 @@
 - name: R
 - name: S
 - name: T
+- name: U
 - name: V
 - name: W
 - name: a
@@ -321,6 +359,7 @@
 - name: h
 - name: l
 - name: m
+- name: o
 - name: s
 - name: t
 - name: u
