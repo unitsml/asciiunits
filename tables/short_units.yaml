@@ -56,6 +56,7 @@
 - name: coulomb_per_cubic_meter
 - name: foot_per_second_squared
 - name: foot_squared_per_second
+- name: international_acre_foot
 - name: meter_to_the_power_four
 - name: atomic_unit_of_current
 - name: cubic_meter_per_second
@@ -72,6 +73,7 @@
 - name: cubic_foot_per_minute
 - name: cubic_foot_per_second
 - name: cubic_inch_per_minute
+- name: international_furlong
 - name: joule_per_cubic_meter
 - name: joule_per_mole_kelvin
 - name: katal_per_cubic_meter
@@ -79,6 +81,7 @@
 - name: watt_per_square_meter
 - name: atomic_unit_of_force
 - name: coulomb_per_kilogram
+- name: international_candle
 - name: kilogram_force_meter
 - name: mole_per_cubic_meter
 - name: natural_unit_of_mass
@@ -90,6 +93,7 @@
 - name: atomic_unit_of_time
 - name: electric_horsepower
 - name: gross_hundredweight
+- name: international_chain
 - name: kilogram_per_second
 - name: kilometer_per_liter
 - name: newton_meter_second
@@ -135,10 +139,12 @@
 - name: solar_luminosity
 - name: standard_gravity
 - name: table_kg_calorie
+- name: us_liquid_barrel
 - name: us_survey_fathom
 - name: water_horsepower
 - name: a_sidereal_year
 - name: a_tropical_year
+- name: charriere_gauge
 - name: farad_per_meter
 - name: foot_per_minute
 - name: foot_per_second
@@ -150,6 +156,7 @@
 - name: mile_per_gallon
 - name: mile_per_minute
 - name: mile_per_second
+- name: momme (textile)
 - name: sidereal_minute
 - name: sidereal_second
 - name: us_survey_chain
@@ -175,6 +182,7 @@
 - name: us_survey_yard
 - name: volt_per_meter
 - name: aW (Cardelli)
+- name: bbl (US liq.)
 - name: computer_pica
 - name: dessert_spoon
 - name: ftH_2O_39degF
@@ -186,7 +194,10 @@
 - name: kilogram_1901
 - name: kilowatt_hour
 - name: liq pint (US)
+- name: metre_mercury
 - name: mile_per_hour
+- name: momme (pearl)
+- name: momme_textile
 - name: nautical_mile
 - name: newton_second
 - name: oz (US label)
@@ -197,14 +208,18 @@
 - name: sidereal_hour
 - name: sidereal_year
 - name: table_calorie
+- name: ton (freight)
 - name: tropical_year
 - name: uk_horsepower
+- name: us_dry_barrel
+- name: us_dry_gallon
 - name: us_fluid_dram
 - name: us_survey_rod
 - name: us_tablespoon
 - name: 39F_ft_water
 - name: 39F_in_water
 - name: 60F_in_water
+- name: bbl (US dry)
 - name: candela_1948
 - name: candela_1967
 - name: candela_1979
@@ -215,35 +230,47 @@
 - name: decibel_watt
 - name: earth_radius
 - name: electronvolt
+- name: french_gauge
 - name: ft_US_survey
+- name: gal (US dry)
 - name: h-bar_atomic
+- name: hefner_kerze
 - name: imperial_cup
 - name: in_US_survey
 - name: joule_second
 - name: lambda-bar_C
 - name: light_minute
 - name: light_second
+- name: mean_calorie
 - name: mi_US_survey
 - name: mil (length)
 - name: min_sidereal
 - name: newton_meter
 - name: petro_barrel
 - name: pica_printer
+- name: register_ton
 - name: shaku_volume
 - name: sidereal_day
 - name: solar_radius
 - name: square_meter
+- name: us_assay_ton
 - name: us_dry_quart
 - name: us_label_cup
+- name: y (365 days)
 - name: yd_US_survey
 - name: 4C_cm_water
 - name: ampere_1948
 - name: ampere_hour
+- name: calorie_15c
+- name: calorie_20c
 - name: centistokes
+- name: common_year
 - name: cubic_meter
 - name: dry pt (US)
 - name: dry qt (US)
+- name: enzyme_unit
 - name: footlambert
+- name: freight_ton
 - name: gi_imperial
 - name: hp_electric
 - name: inHg_32degF
@@ -251,8 +278,12 @@
 - name: julian_year
 - name: kelvin_1967
 - name: liq qt (US)
+- name: metre_water
 - name: metric_pint
+- name: momme_pearl
+- name: ounce_force
 - name: pennyweight
+- name: perm_23degC
 - name: pound_force
 - name: pt (metric)
 - name: pt_computer
@@ -302,6 +333,7 @@
 - name: metric_cup
 - name: metric_ton
 - name: milliliter
+- name: perm_0degC
 - name: pound_mole
 - name: pt_printer
 - name: revolution
@@ -313,10 +345,12 @@
 - name: thermo_btu
 - name: troy_ounce
 - name: troy_pound
+- name: uk_quarter
 - name: 32F_in_Hg
 - name: 60F_in_Hg
 - name: abcoulomb
 - name: becquerel
+- name: big_point
 - name: cup_label
 - name: dprime_Hg
 - name: dprime_in
@@ -338,6 +372,9 @@
 - name: ton_force
 - name: ton_short
 - name: tsp_label
+- name: uk_bushel
+- name: unit pole
+- name: unit_pole
 - name: us_bushel
 - name: us_gallon
 - name: watt_hour
@@ -349,6 +386,7 @@
 - name: av_ounce
 - name: av_pound
 - name: bbl (US)
+- name: cal_mean
 - name: cm_water
 - name: cup (UK)
 - name: cwt (UK)
@@ -356,6 +394,7 @@
 - name: dsp (UK)
 - name: ec_therm
 - name: ft_water
+- name: fur_intl
 - name: gal (UK)
 - name: gal (US)
 - name: hp_water
@@ -368,6 +407,7 @@
 - name: millibar
 - name: mm_water
 - name: nato_mil
+- name: perm_23c
 - name: permille
 - name: prime_Hg
 - name: prime_ft
@@ -387,24 +427,32 @@
 - name: Lambert
 - name: abfarad
 - name: abhenry
+- name: acre_ft
 - name: av_dram
+- name: bu (UK)
 - name: bu (US)
 - name: candela
 - name: century
+- name: ch_intl
 - name: coulomb
 - name: decibel
+- name: dioptre
 - name: g_force
 - name: gilbert
 - name: hartley
 - name: hectare
 - name: lambert
+- name: langley
 - name: lb_troy
 - name: maxwell
 - name: oersted
 - name: oz_troy
 - name: percent
+- name: perm_0c
+- name: pk (UK)
 - name: poundal
 - name: pt (UK)
+- name: qr (UK)
 - name: qt (UK)
 - name: scruple
 - name: shannon
@@ -413,6 +461,7 @@
 - name: statmho
 - name: statohm
 - name: ton_TNT
+- name: uk_peck
 - name: us_acre
 - name: us_gill
 - name: us_peck
@@ -456,6 +505,8 @@
 - name: abohm
 - name: barye
 - name: bel_B
+- name: cal15
+- name: cal20
 - name: carat
 - name: cm_Hg
 - name: curie
@@ -481,11 +532,15 @@
 - name: lbmol
 - name: liter
 - name: lumen
+- name: mH_2O
 - name: meter
 - name: minim
 - name: mm_Hg
+- name: month
 - name: neper
+- name: octet
 - name: osaji
+- name: pfund
 - name: pinch
 - name: poise
 - name: prime
@@ -512,6 +567,7 @@
 - name: byte
 - name: cmHg
 - name: cmil
+- name: cord
 - name: dBuV
 - name: degC
 - name: degF
@@ -541,6 +597,7 @@
 - name: mole
 - name: phon
 - name: phot
+- name: quad
 - name: slug
 - name: sone
 - name: tbsp
@@ -571,6 +628,7 @@
 - name: c_0
 - name: cal
 - name: cho
+- name: clo
 - name: cup
 - name: dBV
 - name: dBW
@@ -579,6 +637,7 @@
 - name: dec
 - name: deg
 - name: den
+- name: dpt
 - name: dsp
 - name: dyn
 - name: erg
@@ -593,7 +652,9 @@
 - name: lbf
 - name: lnk
 - name: lux
+- name: mHg
 - name: m_e
+- name: mho
 - name: mil
 - name: min
 - name: mol
@@ -602,7 +663,9 @@
 - name: oct
 - name: ohm
 - name: one
+- name: ozf
 - name: pdl
+- name: pfd
 - name: ppb
 - name: ppm
 - name: psi
@@ -616,19 +679,26 @@
 - name: tex
 - name: tsp
 - name: var
+- name: AT
 - name: Bd
 - name: Bi
 - name: Bq
+- name: Ch
 - name: Ci
 - name: Da
+- name: Fg
 - name: Gi
 - name: Gs
 - name: Gy
+- name: HK
 - name: Hz
+- name: IK
+- name: Ly
 - name: Mx
 - name: Np
 - name: Oe
 - name: Pa
+- name: RT
 - name: Sh
 - name: St
 - name: Sv
@@ -636,6 +706,7 @@
 - name: ac
 - name: as
 - name: at
+- name: bp
 - name: bu
 - name: c.
 - name: cd
@@ -659,6 +730,7 @@
 - name: lm
 - name: lx
 - name: mi
+- name: mo
 - name: oz
 - name: pH
 - name: pc
@@ -692,6 +764,7 @@
 - name: R
 - name: S
 - name: T
+- name: U
 - name: V
 - name: W
 - name: a
@@ -702,6 +775,7 @@
 - name: h
 - name: l
 - name: m
+- name: o
 - name: s
 - name: t
 - name: u
