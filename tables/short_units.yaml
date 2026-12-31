@@ -39,10 +39,12 @@
 - name: kilocalorie_th_per_second
 - name: kilogram_meter_per_second
 - name: kilogram_per_square_meter
+- name: ohm_circular_mil_per_foot
 - name: radian_per_second_squared
 - name: candela_per_square_meter
 - name: coulomb_per_square_meter
 - name: cubic_meter_per_kilogram
+- name: foot_to_the_fourth_power
 - name: inch_to_the_fourth_power
 - name: kilogram_per_cubic_meter
 - name: meter_per_second_squared
@@ -77,6 +79,8 @@
 - name: joule_per_cubic_meter
 - name: joule_per_mole_kelvin
 - name: katal_per_cubic_meter
+- name: revolution_per_minute
+- name: us_survey_square_mile
 - name: watt_per_meter_kelvin
 - name: watt_per_square_meter
 - name: atomic_unit_of_force
@@ -96,6 +100,7 @@
 - name: international_chain
 - name: kilogram_per_second
 - name: kilometer_per_liter
+- name: kip_per_square_inch
 - name: newton_meter_second
 - name: standard_atmosphere
 - name: ton-force (2000 lb)
@@ -135,6 +140,7 @@
 - name: meter_per_second
 - name: neper_per_second
 - name: newton_per_meter
+- name: perm_inch_23degC
 - name: radian_per_meter
 - name: solar_luminosity
 - name: standard_gravity
@@ -157,6 +163,7 @@
 - name: mile_per_minute
 - name: mile_per_second
 - name: momme (textile)
+- name: perm_inch_0degC
 - name: sidereal_minute
 - name: sidereal_second
 - name: us_survey_chain
@@ -170,6 +177,7 @@
 - name: joule_per_mole
 - name: kilogram_force
 - name: mole_per_liter
+- name: ohm_centimeter
 - name: printers_point
 - name: speed_of_light
 - name: thermo_calorie
@@ -202,6 +210,7 @@
 - name: newton_second
 - name: oz (US label)
 - name: pascal_second
+- name: perm_inch_23c
 - name: pica_computer
 - name: printers_pica
 - name: rad_radiation
@@ -230,6 +239,7 @@
 - name: decibel_watt
 - name: earth_radius
 - name: electronvolt
+- name: foot_poundal
 - name: french_gauge
 - name: ft_US_survey
 - name: gal (US dry)
@@ -246,6 +256,7 @@
 - name: mil (length)
 - name: min_sidereal
 - name: newton_meter
+- name: perm_inch_0c
 - name: petro_barrel
 - name: pica_printer
 - name: register_ton
@@ -311,6 +322,7 @@
 - name: cmHg_0degC
 - name: cubic_foot
 - name: cubic_inch
+- name: cubic_mile
 - name: cubic_yard
 - name: d_sidereal
 - name: dwt (troy)
@@ -437,6 +449,7 @@
 - name: coulomb
 - name: decibel
 - name: dioptre
+- name: faraday
 - name: g_force
 - name: gilbert
 - name: hartley
@@ -649,6 +662,7 @@
 - name: kat
 - name: ken
 - name: kip
+- name: ksi
 - name: lbf
 - name: lnk
 - name: lux
@@ -674,6 +688,7 @@
 - name: rev
 - name: rhe
 - name: rin
+- name: rpm
 - name: sai
 - name: sun
 - name: tex

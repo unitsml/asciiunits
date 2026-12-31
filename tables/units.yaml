@@ -5,11 +5,13 @@
 - name: dprime_Hg_32degF
 - name: dprime_Hg_60degF
 - name: fl oz (US label)
+- name: perm_inch_23degC
 - name: solar_luminosity
 - name: standard_gravity
 - name: a_sidereal_year
 - name: a_tropical_year
 - name: momme (textile)
+- name: perm_inch_0degC
 - name: fl oz (metric)
 - name: speed_of_light
 - name: aW (Cardelli)
@@ -108,6 +110,7 @@
 - name: bu (UK)
 - name: bu (US)
 - name: ch_intl
+- name: faraday
 - name: g_force
 - name: lb_troy
 - name: oz_troy
@@ -236,6 +239,7 @@
 - name: kat
 - name: ken
 - name: kip
+- name: ksi
 - name: lbf
 - name: lnk
 - name: mHg
@@ -258,6 +262,7 @@
 - name: rev
 - name: rhe
 - name: rin
+- name: rpm
 - name: sai
 - name: sun
 - name: tex
