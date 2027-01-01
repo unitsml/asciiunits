@@ -373,6 +373,7 @@
 - name: microinch
 - name: mole_1971
 - name: permyriad
+- name: prime_min
 - name: scr (ap.)
 - name: short_ton
 - name: statfarad
@@ -403,6 +404,7 @@
 - name: cup (UK)
 - name: cwt (UK)
 - name: cwt (US)
+- name: dprime_s
 - name: dsp (UK)
 - name: ec_therm
 - name: ft_water
@@ -512,6 +514,7 @@
 - name: statWb
 - name: stokes
 - name: us_cup
+- name: "'_min"
 - name: Aring
 - name: Darcy
 - name: abmho
@@ -621,6 +624,7 @@
 - name: week
 - name: yard
 - name: "\"Hg"
+- name: "\"_s"
 - name: "'Hg"
 - name: Btu
 - name: E_h

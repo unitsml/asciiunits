@@ -81,6 +81,7 @@
 - name: hp_boiler
 - name: hp_metric
 - name: permyriad
+- name: prime_min
 - name: scr (ap.)
 - name: ton_short
 - name: tsp_label
@@ -92,6 +93,7 @@
 - name: cup (UK)
 - name: cwt (UK)
 - name: cwt (US)
+- name: dprime_s
 - name: dsp (UK)
 - name: fur_intl
 - name: gal (UK)
@@ -138,6 +140,7 @@
 - name: micron
 - name: mmH_2O
 - name: statWb
+- name: "'_min"
 - name: Aring
 - name: Darcy
 - name: abohm
@@ -202,6 +205,7 @@
 - name: tbsp
 - name: thou
 - name: "\"Hg"
+- name: "\"_s"
 - name: "'Hg"
 - name: Btu
 - name: E_h
