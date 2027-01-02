@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 gem "parsanol", "~> 1.7"
-gem "lutaml", "~> 0.12.0"
+gem "lutaml", "~> 0.12"
 gem "rake"
 gem "unitsml", github: "unitsml/unitsml-ruby", branch: "main"
 gem "rspec"
